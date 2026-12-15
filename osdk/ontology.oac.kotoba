@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-vpn
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamivpnprovisioning.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-vpn")
+  (:iri-base "https://itonami.cloud/ns/itonami-vpn-provisioning#")
+
+  (class :itonami-vpn-provisioning/VpnPeer
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-vpn-provisioning/DomainGovernedArtifact])
+    (:primary-key :itonami-vpn-provisioning/peerId)
+    (:required [:itonami-vpn-provisioning/peerId :itonami-vpn-provisioning/publicKey :itonami-vpn-provisioning/allowedIpRange :itonami-vpn-provisioning/endpointAddress :itonami-vpn-provisioning/lastHandshake :itonami-vpn-provisioning/isActive :itonami-vpn-provisioning/deviceId :itonami-vpn-provisioning/runId])
+    (:invariant "VpnPeer.isActive == true implies ProvisionedDevice.revokedAt == null")
+    (:meaning "Enforces that a VPN peer cannot be active if its associated device has been revoked."))
+
+  (class :itonami-vpn-provisioning/ProvisionedDevice
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-vpn-provisioning/DomainGovernedArtifact])
+    (:primary-key :itonami-vpn-provisioning/deviceId)
+    (:required [:itonami-vpn-provisioning/deviceId :itonami-vpn-provisioning/deviceName :itonami-vpn-provisioning/deviceType :itonami-vpn-provisioning/provisionedAt :itonami-vpn-provisioning/revokedAt :itonami-vpn-provisioning/keyRotationCount :itonami-vpn-provisioning/deploymentId])
+    (:invariant "KeyRotationEvent.oldPublicKey != null and KeyRotationEvent.newPublicKey != null")
+    (:meaning "Ensures every key rotation is recorded with both old and new public keys for audit trail."))
+
+  (class :itonami-vpn-provisioning/RegulatoryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-vpn-provisioning/DomainGovernedArtifact])
+    (:primary-key :itonami-vpn-provisioning/recordId)
+    (:required [:itonami-vpn-provisioning/recordId :itonami-vpn-provisioning/regulationType :itonami-vpn-provisioning/complianceStatus :itonami-vpn-provisioning/reviewedAt :itonami-vpn-provisioning/isFlagged :itonami-vpn-provisioning/peerId])
+    (:invariant "ProvisioningRun.status == 'running' implies no associated RegulatoryRecord.isFlagged == true")
+    (:meaning "Prevents provisioning of new peers when a related regulatory record is flagged and under review."))
+
+  (class :itonami-vpn-provisioning/ProvisioningRun
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-vpn-provisioning/DomainGovernedArtifact])
+    (:primary-key :itonami-vpn-provisioning/runId)
+    (:required [:itonami-vpn-provisioning/runId :itonami-vpn-provisioning/startedAt :itonami-vpn-provisioning/completedAt :itonami-vpn-provisioning/status :itonami-vpn-provisioning/peersProcessed :itonami-vpn-provisioning/errorCount])
+    (:invariant "AgentDeployment.isHealthy transitions from true to false require a new AgentDeployment record")
+    (:meaning "Tracks agent deployment health transitions ensuring no regression from healthy to unhealthy without re-deployment."))
+
+  (class :itonami-vpn-provisioning/KeyRotationEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-vpn-provisioning/DomainGovernedArtifact])
+    (:primary-key :itonami-vpn-provisioning/eventId)
+    (:required [:itonami-vpn-provisioning/eventId :itonami-vpn-provisioning/oldPublicKey :itonami-vpn-provisioning/newPublicKey :itonami-vpn-provisioning/rotatedAt :itonami-vpn-provisioning/initiatedBy :itonami-vpn-provisioning/deviceId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An event recording a cryptographic key rotation for a device or peer."))
+
+  (class :itonami-vpn-provisioning/AgentDeployment
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-vpn-provisioning/DomainGovernedArtifact])
+    (:primary-key :itonami-vpn-provisioning/deploymentId)
+    (:required [:itonami-vpn-provisioning/deploymentId :itonami-vpn-provisioning/targetHost :itonami-vpn-provisioning/deployedAt :itonami-vpn-provisioning/agentVersion :itonami-vpn-provisioning/isHealthy])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A deployment record for the wg-agent component on a target host."))
+
+  (relation :itonami-vpn-provisioning/deviceHasPeer
+    (:from :itonami-vpn-provisioning/ProvisionedDevice)
+    (:to :itonami-vpn-provisioning/VpnPeer)
+    (:foreign-key :itonami-vpn-provisioning/deviceId))
+
+  (relation :itonami-vpn-provisioning/peerCoveredByRegulation
+    (:from :itonami-vpn-provisioning/VpnPeer)
+    (:to :itonami-vpn-provisioning/RegulatoryRecord)
+    (:foreign-key :itonami-vpn-provisioning/peerId))
+
+  (relation :itonami-vpn-provisioning/runProcessedPeer
+    (:from :itonami-vpn-provisioning/ProvisioningRun)
+    (:to :itonami-vpn-provisioning/VpnPeer)
+    (:foreign-key :itonami-vpn-provisioning/runId))
+
+  (relation :itonami-vpn-provisioning/deviceHasRotationEvent
+    (:from :itonami-vpn-provisioning/ProvisionedDevice)
+    (:to :itonami-vpn-provisioning/KeyRotationEvent)
+    (:foreign-key :itonami-vpn-provisioning/deviceId))
+
+  (relation :itonami-vpn-provisioning/agentDeployedForDevice
+    (:from :itonami-vpn-provisioning/AgentDeployment)
+    (:to :itonami-vpn-provisioning/ProvisionedDevice)
+    (:foreign-key :itonami-vpn-provisioning/deploymentId))
+
+  (action :itonami-vpn-provisioning/provision-new-peer
+    (:target :itonami-vpn-provisioning/VpnPeer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new WireGuard peer entry and associates it with a provisioned device."))
+
+  (action :itonami-vpn-provisioning/revoke-device-access
+    (:target :itonami-vpn-provisioning/ProvisionedDevice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a provisioned device as revoked and deactivates all associated VPN peers."))
+
+  (action :itonami-vpn-provisioning/rotate-device-key
+    (:target :itonami-vpn-provisioning/KeyRotationEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a cryptographic key rotation for a device and records the rotation event."))
+
+  (action :itonami-vpn-provisioning/flag-regulatory-review
+    (:target :itonami-vpn-provisioning/RegulatoryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a regulatory record for additional compliance review under telecom or law-enforcement protocols."))
+
+  (action :itonami-vpn-provisioning/deploy-wg-agent
+    (:target :itonami-vpn-provisioning/AgentDeployment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers deployment of the wg-agent to a target host and records the deployment."))
+
+)
