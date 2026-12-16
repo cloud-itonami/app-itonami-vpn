@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-vpn under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,23 +128,27 @@ export const objVpnPeer = defineObject({
   apiName: "VpnPeer",
   displayName: "VPN Peer",
   pluralDisplayName: "VPN Peers",
-  description: "A WireGuard peer entry representing a provisioned VPN connection endpoint.",
+  description: "A provisioned WireGuard peer endpoint representing a device or agent connected to the Itonami VPN mesh.",
   primaryKeyPropertyApiName: "peerId",
   titlePropertyApiName: "peerId",
   implementsInterfaces: interfaceMapping,
   properties: {
     peerId: str(),
-    publicKey: str(),
+    peerPublicKey: str(),
+    peerPrivateKeyHash: str(),
     allowedIpRange: str(),
     endpointAddress: str(),
+    endpointPort: int(),
     lastHandshake: ts(),
-    isActive: bool(),
     deviceId: str(),
     runId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -110,46 +158,26 @@ export const objProvisionedDevice = defineObject({
   apiName: "ProvisionedDevice",
   displayName: "Provisioned Device",
   pluralDisplayName: "Provisioned Devices",
-  description: "A physical or virtual device that has been onboarded onto the Itonami VPN network.",
+  description: "A physical or virtual device enrolled in the Itonami VPN platform with managed cryptographic identity.",
   primaryKeyPropertyApiName: "deviceId",
   titlePropertyApiName: "deviceId",
   implementsInterfaces: interfaceMapping,
   properties: {
     deviceId: str(),
-    deviceName: str(),
+    deviceHostname: str(),
     deviceType: str(),
-    provisionedAt: ts(),
-    revokedAt: ts(),
+    enrollmentTimestamp: ts(),
     keyRotationCount: int(),
+    lastKeyRotation: ts(),
+    isRevoked: bool(),
     deploymentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRegulatoryRecord = defineObject({
-  apiName: "RegulatoryRecord",
-  displayName: "Regulatory Record",
-  pluralDisplayName: "Regulatory Records",
-  description: "A compliance record tracking telecom regulatory obligations such as law-enforcement interception and telecom business reporting.",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "recordId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    recordId: str(),
-    regulationType: str(),
-    complianceStatus: str(),
-    reviewedAt: ts(),
-    isFlagged: bool(),
-    peerId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -159,7 +187,7 @@ export const objProvisioningRun = defineObject({
   apiName: "ProvisioningRun",
   displayName: "Provisioning Run",
   pluralDisplayName: "Provisioning Runs",
-  description: "A single execution of the provisioning pipeline that creates or updates VPN peer configurations.",
+  description: "An orchestrated execution of the VPN peer provisioning pipeline, tracking lifecycle from initiation to completion.",
   primaryKeyPropertyApiName: "runId",
   titlePropertyApiName: "runId",
   implementsInterfaces: interfaceMapping,
@@ -168,12 +196,16 @@ export const objProvisioningRun = defineObject({
     startedAt: ts(),
     completedAt: ts(),
     status: str(),
-    peersProcessed: int(),
-    errorCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetDeviceId: str(),
+    operatorId: str(),
+    errorLog: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,21 +215,54 @@ export const objKeyRotationEvent = defineObject({
   apiName: "KeyRotationEvent",
   displayName: "Key Rotation Event",
   pluralDisplayName: "Key Rotation Events",
-  description: "An event recording a cryptographic key rotation for a device or peer.",
-  primaryKeyPropertyApiName: "eventId",
-  titlePropertyApiName: "eventId",
+  description: "A record of a cryptographic key rotation event for a device or peer, ensuring forward secrecy.",
+  primaryKeyPropertyApiName: "rotationEventId",
+  titlePropertyApiName: "rotationEventId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    eventId: str(),
-    oldPublicKey: str(),
+    rotationEventId: str(),
+    previousPublicKey: str(),
     newPublicKey: str(),
     rotatedAt: ts(),
     initiatedBy: str(),
     deviceId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    peerId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objRegulatoryRecord = defineObject({
+  apiName: "RegulatoryRecord",
+  displayName: "Regulatory Record",
+  pluralDisplayName: "Regulatory Records",
+  description: "A compliance record tracking regulatory review, telecom reporting obligations, and law enforcement protocol adherence.",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "recordId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    recordId: str(),
+    reviewType: str(),
+    submittedAt: ts(),
+    reviewStatus: str(),
+    reviewerId: str(),
+    relatedDeviceId: str(),
+    relatedPeerId: str(),
+    deviceId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -207,7 +272,7 @@ export const objAgentDeployment = defineObject({
   apiName: "AgentDeployment",
   displayName: "Agent Deployment",
   pluralDisplayName: "Agent Deployments",
-  description: "A deployment record for the wg-agent component on a target host.",
+  description: "A record of a wg-agent deployment to a target host, tracking installation, configuration, and operational status.",
   primaryKeyPropertyApiName: "deploymentId",
   titlePropertyApiName: "deploymentId",
   implementsInterfaces: interfaceMapping,
@@ -216,11 +281,16 @@ export const objAgentDeployment = defineObject({
     targetHost: str(),
     deployedAt: ts(),
     agentVersion: str(),
-    isHealthy: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    installScriptHash: str(),
+    isOperational: bool(),
+    lastHeartbeat: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -249,46 +319,23 @@ export const linkDeviceHasPeer = defineLink({
   manyForeignKeyProperty: "deviceId",
 });
 
-export const linkPeerCoveredByRegulation = defineLink({
-  apiName: "peerCoveredByRegulation",
-  one: {
-    object: objVpnPeer,
-    metadata: {
-      apiName: "regulatoryRecords",
-      displayName: "regulatoryRecords",
-      pluralDisplayName: "regulatoryRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objRegulatoryRecord,
-    metadata: {
-      apiName: "peer",
-      displayName: "peer",
-      pluralDisplayName: "peer",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "peerId",
-});
-
-export const linkRunProcessedPeer = defineLink({
-  apiName: "runProcessedPeer",
+export const linkProvisioningRunCreatedPeer = defineLink({
+  apiName: "provisioningRunCreatedPeer",
   one: {
     object: objProvisioningRun,
     metadata: {
-      apiName: "processedPeers",
-      displayName: "processedPeers",
-      pluralDisplayName: "processedPeers",
+      apiName: "createdPeers",
+      displayName: "createdPeers",
+      pluralDisplayName: "createdPeers",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objVpnPeer,
     metadata: {
-      apiName: "run",
-      displayName: "run",
-      pluralDisplayName: "run",
+      apiName: "provisioningRun",
+      displayName: "provisioningRun",
+      pluralDisplayName: "provisioningRun",
       visibility: "NORMAL",
     },
   },
@@ -318,40 +365,109 @@ export const linkDeviceHasRotationEvent = defineLink({
   manyForeignKeyProperty: "deviceId",
 });
 
-export const linkAgentDeployedForDevice = defineLink({
-  apiName: "agentDeployedForDevice",
+export const linkDeviceUnderRegulatoryReview = defineLink({
+  apiName: "deviceUnderRegulatoryReview",
+  one: {
+    object: objProvisionedDevice,
+    metadata: {
+      apiName: "regulatoryRecords",
+      displayName: "regulatoryRecords",
+      pluralDisplayName: "regulatoryRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRegulatoryRecord,
+    metadata: {
+      apiName: "device",
+      displayName: "device",
+      pluralDisplayName: "device",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "deviceId",
+});
+
+export const linkAgentDeployedOnDevice = defineLink({
+  apiName: "agentDeployedOnDevice",
   one: {
     object: objAgentDeployment,
     metadata: {
-      apiName: "managedDevices",
-      displayName: "managedDevices",
-      pluralDisplayName: "managedDevices",
+      apiName: "deployments",
+      displayName: "deployments",
+      pluralDisplayName: "deployments",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objProvisionedDevice,
     metadata: {
-      apiName: "deployment",
-      displayName: "deployment",
-      pluralDisplayName: "deployment",
+      apiName: "device",
+      displayName: "device",
+      pluralDisplayName: "device",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "deploymentId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiVpnProvisioningToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiVpnProvisioningGovernedRecords",
+      displayName: "itonamiVpnProvisioningGovernedRecords",
+      pluralDisplayName: "itonamiVpnProvisioningGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVpnPeer,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiVpnProvisioningToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiVpnProvisioningDomainItems",
+      displayName: "itonamiVpnProvisioningDomainItems",
+      pluralDisplayName: "itonamiVpnProvisioningDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVpnPeer,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionProvisionNewPeer = defineCreateObjectAction({
   objectType: objVpnPeer,
   apiName: "provision-new-peer",
   displayName: "Provision New Peer",
-  description: "Creates a new WireGuard peer entry and associates it with a provisioned device.",
+  description: "Initiates a new VPN peer provisioning run, generating WireGuard keypairs and registering the peer in the mesh.",
   status: "active",
   parameterConfiguration: {
     peerId: reqStr(),
-    publicKey: reqStr(),
+    peerPublicKey: reqStr(),
+    peerPrivateKeyHash: reqStr(),
     allowedIpRange: reqStr(),
-    endpointAddress: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -364,13 +480,13 @@ export const actionRevokeDeviceAccess = defineCreateObjectAction({
   objectType: objProvisionedDevice,
   apiName: "revoke-device-access",
   displayName: "Revoke Device Access",
-  description: "Marks a provisioned device as revoked and deactivates all associated VPN peers.",
+  description: "Revokes all active VPN peer associations for a device and marks it as revoked, preventing further tunnel establishment.",
   status: "active",
   parameterConfiguration: {
     deviceId: reqStr(),
-    deviceName: reqStr(),
+    deviceHostname: reqStr(),
     deviceType: reqStr(),
-    provisionedAt: reqTs(),
+    enrollmentTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -383,11 +499,11 @@ export const actionRotateDeviceKey = defineCreateObjectAction({
   objectType: objKeyRotationEvent,
   apiName: "rotate-device-key",
   displayName: "Rotate Device Key",
-  description: "Initiates a cryptographic key rotation for a device and records the rotation event.",
+  description: "Initiates a cryptographic key rotation for a device, generating a new keypair and recording the rotation event.",
   status: "active",
   parameterConfiguration: {
-    eventId: reqStr(),
-    oldPublicKey: reqStr(),
+    rotationEventId: reqStr(),
+    previousPublicKey: reqStr(),
     newPublicKey: reqStr(),
     rotatedAt: reqTs(),
     egressPermitted: reqBool(),
@@ -402,13 +518,13 @@ export const actionFlagRegulatoryReview = defineCreateObjectAction({
   objectType: objRegulatoryRecord,
   apiName: "flag-regulatory-review",
   displayName: "Flag Regulatory Review",
-  description: "Flags a regulatory record for additional compliance review under telecom or law-enforcement protocols.",
+  description: "Flags a regulatory record for escalation and initiates formal review under telecom or law enforcement protocols.",
   status: "active",
   parameterConfiguration: {
     recordId: reqStr(),
-    regulationType: reqStr(),
-    complianceStatus: reqStr(),
-    reviewedAt: reqTs(),
+    reviewType: reqStr(),
+    submittedAt: reqTs(),
+    reviewStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -421,7 +537,7 @@ export const actionDeployWgAgent = defineCreateObjectAction({
   objectType: objAgentDeployment,
   apiName: "deploy-wg-agent",
   displayName: "Deploy WG Agent",
-  description: "Triggers deployment of the wg-agent to a target host and records the deployment.",
+  description: "Deploys the wg-agent to a target host, configuring it to manage VPN peer connectivity for the associated device.",
   status: "active",
   parameterConfiguration: {
     deploymentId: reqStr(),

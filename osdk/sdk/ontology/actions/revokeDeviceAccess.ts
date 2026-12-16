@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokeDeviceAccess {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,14 +29,14 @@ export namespace revokeDeviceAccess {
       nullable: true;
       type: 'string';
     };
-    deviceId: {
-      displayName: 'DeviceId';
+    deviceHostname: {
+      displayName: 'DeviceHostname';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    deviceName: {
-      displayName: 'DeviceName';
+    deviceId: {
+      displayName: 'DeviceId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,6 +53,12 @@ export namespace revokeDeviceAccess {
       nullable: false;
       type: 'boolean';
     };
+    enrollmentTimestamp: {
+      displayName: 'EnrollmentTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,23 +71,35 @@ export namespace revokeDeviceAccess {
       nullable: false;
       type: 'string';
     };
+    isRevoked: {
+      displayName: 'IsRevoked';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     keyRotationCount: {
       displayName: 'KeyRotationCount';
       multiplicity: false;
       nullable: true;
       type: 'integer';
     };
-    provisionedAt: {
-      displayName: 'ProvisionedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    revokedAt: {
-      displayName: 'RevokedAt';
+    lastKeyRotation: {
+      displayName: 'LastKeyRotation';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +116,38 @@ export namespace revokeDeviceAccess {
   };
 
   /**
-   * Marks a provisioned device as revoked and deactivates all associated VPN peers.
+   * Revokes all active VPN peer associations for a device and marks it as revoked, preventing further tunnel establishment.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly deploymentId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly deviceId: ActionParam.PrimitiveType<'string'>;
+    readonly deviceHostname: ActionParam.PrimitiveType<'string'>;
 
-    readonly deviceName: ActionParam.PrimitiveType<'string'>;
+    readonly deviceId: ActionParam.PrimitiveType<'string'>;
 
     readonly deviceType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly enrollmentTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly keyRotationCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly provisionedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly lastKeyRotation?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly revokedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +157,7 @@ export namespace revokeDeviceAccess {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a provisioned device as revoked and deactivates all associated VPN peers.
+     * Revokes all active VPN peer associations for a device and marks it as revoked, preventing further tunnel establishment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeDeviceAccess.Params,
@@ -140,30 +172,34 @@ export namespace revokeDeviceAccess {
 }
 
 /**
- * Marks a provisioned device as revoked and deactivates all associated VPN peers.
+ * Revokes all active VPN peer associations for a device and marks it as revoked, preventing further tunnel establishment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} [deploymentId]
+ * @param {ActionParam.PrimitiveType<"string">} deviceHostname
  * @param {ActionParam.PrimitiveType<"string">} deviceId
- * @param {ActionParam.PrimitiveType<"string">} deviceName
  * @param {ActionParam.PrimitiveType<"string">} deviceType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} enrollmentTimestamp
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRevoked]
  * @param {ActionParam.PrimitiveType<"integer">} [keyRotationCount]
- * @param {ActionParam.PrimitiveType<"timestamp">} provisionedAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [revokedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastKeyRotation]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface revokeDeviceAccess extends ActionDefinition<revokeDeviceAccess.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeDeviceAccess';
-    description: 'Marks a provisioned device as revoked and deactivates all associated VPN peers.';
+    description: 'Revokes all active VPN peer associations for a device and marks it as revoked, preventing further tunnel establishment.';
     displayName: 'Revoke Device Access';
     modifiedEntities: {
       ProvisionedDevice: {

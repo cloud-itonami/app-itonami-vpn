@@ -17,6 +17,12 @@ export namespace provisionNewPeer {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -38,8 +44,14 @@ export namespace provisionNewPeer {
     endpointAddress: {
       displayName: 'EndpointAddress';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    endpointPort: {
+      displayName: 'EndpointPort';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,17 +65,17 @@ export namespace provisionNewPeer {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     lastHandshake: {
       displayName: 'LastHandshake';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     peerId: {
       displayName: 'PeerId';
@@ -71,10 +83,22 @@ export namespace provisionNewPeer {
       nullable: false;
       type: 'string';
     };
-    publicKey: {
-      displayName: 'PublicKey';
+    peerPrivateKeyHash: {
+      displayName: 'PeerPrivateKeyHash';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    peerPublicKey: {
+      displayName: 'PeerPublicKey';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     runId: {
@@ -98,10 +122,12 @@ export namespace provisionNewPeer {
   };
 
   /**
-   * Creates a new WireGuard peer entry and associates it with a provisioned device.
+   * Initiates a new VPN peer provisioning run, generating WireGuard keypairs and registering the peer in the mesh.
    */
   export interface Params {
     readonly allowedIpRange: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,19 +135,25 @@ export namespace provisionNewPeer {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly endpointAddress: ActionParam.PrimitiveType<'string'>;
+    readonly endpointAddress?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly endpointPort?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly lastHandshake?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly peerId: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicKey: ActionParam.PrimitiveType<'string'>;
+    readonly peerPrivateKeyHash: ActionParam.PrimitiveType<'string'>;
+
+    readonly peerPublicKey: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly runId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -133,7 +165,7 @@ export namespace provisionNewPeer {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new WireGuard peer entry and associates it with a provisioned device.
+     * Initiates a new VPN peer provisioning run, generating WireGuard keypairs and registering the peer in the mesh.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: provisionNewPeer.Params,
@@ -148,23 +180,27 @@ export namespace provisionNewPeer {
 }
 
 /**
- * Creates a new WireGuard peer entry and associates it with a provisioned device.
+ * Initiates a new VPN peer provisioning run, generating WireGuard keypairs and registering the peer in the mesh.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} allowedIpRange
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} [deviceId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} endpointAddress
+ * @param {ActionParam.PrimitiveType<"string">} [endpointAddress]
+ * @param {ActionParam.PrimitiveType<"integer">} [endpointPort]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastHandshake]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} peerId
- * @param {ActionParam.PrimitiveType<"string">} publicKey
+ * @param {ActionParam.PrimitiveType<"string">} peerPrivateKeyHash
+ * @param {ActionParam.PrimitiveType<"string">} peerPublicKey
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [runId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -172,7 +208,7 @@ export namespace provisionNewPeer {
 export interface provisionNewPeer extends ActionDefinition<provisionNewPeer.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'provisionNewPeer';
-    description: 'Creates a new WireGuard peer entry and associates it with a provisioned device.';
+    description: 'Initiates a new VPN peer provisioning run, generating WireGuard keypairs and registering the peer in the mesh.';
     displayName: 'Provision New Peer';
     modifiedEntities: {
       VpnPeer: {

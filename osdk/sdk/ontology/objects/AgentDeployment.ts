@@ -18,19 +18,24 @@ import type {
 export namespace AgentDeployment {
   export type PropertyKeys =
     | 'agentVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'deployedAt'
     | 'deploymentId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHealthy'
+    | 'installScriptHash'
+    | 'isOperational'
+    | 'lastHeartbeat'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'targetHost'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly managedDevices: ProvisionedDevice.ObjectSet;
+    readonly deployments: ProvisionedDevice.ObjectSet;
   }
 
   export interface Props {
@@ -40,6 +45,12 @@ export namespace AgentDeployment {
      *   display name: 'AgentVersion'
      */
     readonly agentVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +90,33 @@ export namespace AgentDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'IsHealthy'
+     *   display name: 'InstallScriptHash'
      */
-    readonly isHealthy: $PropType['boolean'] | undefined;
+    readonly installScriptHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsOperational'
+     */
+    readonly isOperational: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastHeartbeat'
+     */
+    readonly lastHeartbeat: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +165,7 @@ export interface AgentDeployment extends $ObjectTypeDefinition {
     strictProps: AgentDeployment.StrictProps;
     requiredProps: 'deploymentId';
     apiName: 'AgentDeployment';
-    description: 'A deployment record for the wg-agent component on a target host.';
+    description: 'A record of a wg-agent deployment to a target host, tracking installation, configuration, and operational status.';
     displayName: 'Agent Deployment';
     icon: {
       type: 'blueprint';
@@ -139,13 +174,13 @@ export interface AgentDeployment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedDevices: $ObjectMetadata.Link<ProvisionedDevice, true>;
+      deployments: $ObjectMetadata.Link<ProvisionedDevice, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'deploymentId';
@@ -157,6 +192,12 @@ export interface AgentDeployment extends $ObjectTypeDefinition {
        *   display name: 'AgentVersion'
        */
       agentVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +237,33 @@ export interface AgentDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHealthy'
+       *   display name: 'InstallScriptHash'
        */
-      isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
+      installScriptHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsOperational'
+       */
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastHeartbeat'
+       */
+      lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

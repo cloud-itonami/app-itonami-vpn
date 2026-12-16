@@ -2,7 +2,7 @@
   "actionTypes": {
     "deploy-wg-agent": {
       "apiName": "deploy-wg-agent",
-      "description": "Triggers deployment of the wg-agent to a target host and records the deployment.",
+      "description": "Deploys the wg-agent to a target host, configuring it to manage VPN peer connectivity for the associated device.",
       "displayName": "Deploy WG Agent",
       "operations": [
         {
@@ -18,6 +18,15 @@
           "description": "",
           "displayName": "AgentVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,12 +127,48 @@
             }
           }
         },
-        "isHealthy": {
+        "installScriptHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InstallScriptHash",
+          "required": false,
+          "typeClasses": []
+        },
+        "isOperational": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsHealthy",
+          "displayName": "IsOperational",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastHeartbeat": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastHeartbeat",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +205,7 @@
     },
     "flag-regulatory-review": {
       "apiName": "flag-regulatory-review",
-      "description": "Flags a regulatory record for additional compliance review under telecom or law-enforcement protocols.",
+      "description": "Flags a regulatory record for escalation and initiates formal review under telecom or law enforcement protocols.",
       "displayName": "Flag Regulatory Review",
       "operations": [
         {
@@ -169,13 +214,13 @@
         }
       ],
       "parameters": {
-        "complianceStatus": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ComplianceStatus",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -185,6 +230,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deviceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeviceId",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -258,21 +312,12 @@
             }
           }
         },
-        "isFlagged": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFlagged",
-          "required": false,
-          "typeClasses": []
-        },
-        "peerId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PeerId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -285,21 +330,66 @@
           "required": true,
           "typeClasses": []
         },
-        "regulationType": {
+        "relatedDeviceId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegulationType",
+          "displayName": "RelatedDeviceId",
+          "required": false,
+          "typeClasses": []
+        },
+        "relatedPeerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelatedPeerId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
           "required": true,
           "typeClasses": []
         },
-        "reviewedAt": {
+        "reviewType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewType",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReviewedAt",
+          "displayName": "SubmittedAt",
           "required": true,
           "typeClasses": []
         },
@@ -327,7 +417,7 @@
     },
     "provision-new-peer": {
       "apiName": "provision-new-peer",
-      "description": "Creates a new WireGuard peer entry and associates it with a provisioned device.",
+      "description": "Initiates a new VPN peer provisioning run, generating WireGuard keypairs and registering the peer in the mesh.",
       "displayName": "Provision New Peer",
       "operations": [
         {
@@ -343,6 +433,15 @@
           "description": "",
           "displayName": "AllowedIpRange",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -378,7 +477,16 @@
           },
           "description": "",
           "displayName": "EndpointAddress",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "endpointPort": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EndpointPort",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -443,21 +551,21 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
         "lastHandshake": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "LastHandshake",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -470,13 +578,31 @@
           "required": true,
           "typeClasses": []
         },
-        "publicKey": {
+        "peerPrivateKeyHash": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicKey",
+          "displayName": "PeerPrivateKeyHash",
           "required": true,
+          "typeClasses": []
+        },
+        "peerPublicKey": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PeerPublicKey",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "runId": {
@@ -512,7 +638,7 @@
     },
     "revoke-device-access": {
       "apiName": "revoke-device-access",
-      "description": "Marks a provisioned device as revoked and deactivates all associated VPN peers.",
+      "description": "Revokes all active VPN peer associations for a device and marks it as revoked, preventing further tunnel establishment.",
       "displayName": "Revoke Device Access",
       "operations": [
         {
@@ -521,6 +647,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -539,21 +674,21 @@
           "required": false,
           "typeClasses": []
         },
+        "deviceHostname": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeviceHostname",
+          "required": true,
+          "typeClasses": []
+        },
         "deviceId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "DeviceId",
-          "required": true,
-          "typeClasses": []
-        },
-        "deviceName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeviceName",
           "required": true,
           "typeClasses": []
         },
@@ -572,6 +707,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "enrollmentTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EnrollmentTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -637,6 +781,15 @@
             }
           }
         },
+        "isRevoked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRevoked",
+          "required": false,
+          "typeClasses": []
+        },
         "keyRotationCount": {
           "dataType": {
             "type": "integer"
@@ -646,21 +799,30 @@
           "required": false,
           "typeClasses": []
         },
-        "provisionedAt": {
+        "lastKeyRotation": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ProvisionedAt",
-          "required": true,
+          "displayName": "LastKeyRotation",
+          "required": false,
           "typeClasses": []
         },
-        "revokedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RevokedAt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -688,7 +850,7 @@
     },
     "rotate-device-key": {
       "apiName": "rotate-device-key",
-      "description": "Initiates a cryptographic key rotation for a device and records the rotation event.",
+      "description": "Initiates a cryptographic key rotation for a device, generating a new keypair and recording the rotation event.",
       "displayName": "Rotate Device Key",
       "operations": [
         {
@@ -697,6 +859,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -721,15 +892,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventId",
           "required": true,
           "typeClasses": []
         },
@@ -813,13 +975,40 @@
           "required": true,
           "typeClasses": []
         },
-        "oldPublicKey": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OldPublicKey",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "peerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PeerId",
+          "required": false,
+          "typeClasses": []
+        },
+        "previousPublicKey": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PreviousPublicKey",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "rotatedAt": {
@@ -828,6 +1017,15 @@
           },
           "description": "",
           "displayName": "RotatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "rotationEventId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RotationEventId",
           "required": true,
           "typeClasses": []
         },
@@ -856,117 +1054,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-vpn under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AgentDeployment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -975,10 +1165,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "managedDevices",
+          "apiName": "deployments",
           "cardinality": "MANY",
-          "displayName": "managedDevices",
-          "linkTypeRid": "ri.AgentDeployment.agent-deployed-for-device.ProvisionedDevice",
+          "displayName": "deployments",
+          "linkTypeRid": "ri.AgentDeployment.agent-deployed-on-device.ProvisionedDevice",
           "objectTypeApiName": "ProvisionedDevice",
           "status": "ACTIVE"
         }
@@ -987,7 +1177,7 @@
         "aliases": [],
         "apiName": "AgentDeployment",
         "datasources": [],
-        "description": "A deployment record for the wg-agent component on a target host.",
+        "description": "A record of a wg-agent deployment to a target host, tracking installation, configuration, and operational status.",
         "displayName": "Agent Deployment",
         "icon": {
           "color": "#2D72D2",
@@ -1003,6 +1193,18 @@
             },
             "displayName": "AgentVersion",
             "rid": "ri.AgentDeployment.agentVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AgentDeployment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1081,12 +1283,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isHealthy": {
+          "installScriptHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InstallScriptHash",
+            "rid": "ri.AgentDeployment.installScriptHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isOperational": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsHealthy",
-            "rid": "ri.AgentDeployment.isHealthy",
+            "displayName": "IsOperational",
+            "rid": "ri.AgentDeployment.isOperational",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastHeartbeat": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastHeartbeat",
+            "rid": "ri.AgentDeployment.lastHeartbeat",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AgentDeployment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AgentDeployment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1139,7 +1389,7 @@
     "KeyRotationEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1161,7 +1411,7 @@
         "aliases": [],
         "apiName": "KeyRotationEvent",
         "datasources": [],
-        "description": "An event recording a cryptographic key rotation for a device or peer.",
+        "description": "A record of a cryptographic key rotation event for a device or peer, ensuring forward secrecy.",
         "displayName": "Key Rotation Event",
         "icon": {
           "color": "#2D72D2",
@@ -1169,8 +1419,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "eventId",
+        "primaryKey": "rotationEventId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KeyRotationEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1201,18 +1463,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.KeyRotationEvent.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EventId",
-            "rid": "ri.KeyRotationEvent.eventId",
             "status": {
               "type": "active"
             },
@@ -1267,12 +1517,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "oldPublicKey": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OldPublicKey",
-            "rid": "ri.KeyRotationEvent.oldPublicKey",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KeyRotationEvent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "peerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PeerId",
+            "rid": "ri.KeyRotationEvent.peerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "previousPublicKey": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PreviousPublicKey",
+            "rid": "ri.KeyRotationEvent.previousPublicKey",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KeyRotationEvent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1285,6 +1571,18 @@
             },
             "displayName": "RotatedAt",
             "rid": "ri.KeyRotationEvent.rotatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rotationEventId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RotationEventId",
+            "rid": "ri.KeyRotationEvent.rotationEventId",
             "status": {
               "type": "active"
             },
@@ -1318,14 +1616,14 @@
         },
         "rid": "ri.KeyRotationEvent",
         "status": "ACTIVE",
-        "titleProperty": "eventId"
+        "titleProperty": "rotationEventId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ProvisionedDevice": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1350,11 +1648,19 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "deployment",
+          "apiName": "regulatoryRecords",
+          "cardinality": "MANY",
+          "displayName": "regulatoryRecords",
+          "linkTypeRid": "ri.ProvisionedDevice.device-under-regulatory-review.RegulatoryRecord",
+          "objectTypeApiName": "RegulatoryRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "device",
           "cardinality": "ONE",
-          "displayName": "deployment",
+          "displayName": "device",
           "foreignKeyPropertyApiName": "deploymentId",
-          "linkTypeRid": "ri.AgentDeployment.agent-deployed-for-device.ProvisionedDevice",
+          "linkTypeRid": "ri.AgentDeployment.agent-deployed-on-device.ProvisionedDevice",
           "objectTypeApiName": "AgentDeployment",
           "status": "ACTIVE"
         }
@@ -1363,7 +1669,7 @@
         "aliases": [],
         "apiName": "ProvisionedDevice",
         "datasources": [],
-        "description": "A physical or virtual device that has been onboarded onto the Itonami VPN network.",
+        "description": "A physical or virtual device enrolled in the Itonami VPN platform with managed cryptographic identity.",
         "displayName": "Provisioned Device",
         "icon": {
           "color": "#2D72D2",
@@ -1373,6 +1679,18 @@
         "pluralDisplayName": "",
         "primaryKey": "deviceId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProvisionedDevice.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1397,24 +1715,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deviceId": {
+          "deviceHostname": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DeviceId",
-            "rid": "ri.ProvisionedDevice.deviceId",
+            "displayName": "DeviceHostname",
+            "rid": "ri.ProvisionedDevice.deviceHostname",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deviceName": {
+          "deviceId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DeviceName",
-            "rid": "ri.ProvisionedDevice.deviceName",
+            "displayName": "DeviceId",
+            "rid": "ri.ProvisionedDevice.deviceId",
             "status": {
               "type": "active"
             },
@@ -1445,6 +1763,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "enrollmentTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EnrollmentTimestamp",
+            "rid": "ri.ProvisionedDevice.enrollmentTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1469,6 +1799,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isRevoked": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsRevoked",
+            "rid": "ri.ProvisionedDevice.isRevoked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "keyRotationCount": {
             "dataType": {
               "type": "integer"
@@ -1481,24 +1823,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provisionedAt": {
+          "lastKeyRotation": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ProvisionedAt",
-            "rid": "ri.ProvisionedDevice.provisionedAt",
+            "displayName": "LastKeyRotation",
+            "rid": "ri.ProvisionedDevice.lastKeyRotation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "revokedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RevokedAt",
-            "rid": "ri.ProvisionedDevice.revokedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProvisionedDevice.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProvisionedDevice.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1539,7 +1893,7 @@
     "ProvisioningRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1548,10 +1902,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "processedPeers",
+          "apiName": "createdPeers",
           "cardinality": "MANY",
-          "displayName": "processedPeers",
-          "linkTypeRid": "ri.ProvisioningRun.run-processed-peer.VpnPeer",
+          "displayName": "createdPeers",
+          "linkTypeRid": "ri.ProvisioningRun.provisioning-run-created-peer.VpnPeer",
           "objectTypeApiName": "VpnPeer",
           "status": "ACTIVE"
         }
@@ -1560,7 +1914,7 @@
         "aliases": [],
         "apiName": "ProvisioningRun",
         "datasources": [],
-        "description": "A single execution of the provisioning pipeline that creates or updates VPN peer configurations.",
+        "description": "An orchestrated execution of the VPN peer provisioning pipeline, tracking lifecycle from initiation to completion.",
         "displayName": "Provisioning Run",
         "icon": {
           "color": "#2D72D2",
@@ -1570,6 +1924,18 @@
         "pluralDisplayName": "",
         "primaryKey": "runId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProvisioningRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1606,12 +1972,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "errorCount": {
+          "errorLog": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ErrorCount",
-            "rid": "ri.ProvisioningRun.errorCount",
+            "displayName": "ErrorLog",
+            "rid": "ri.ProvisioningRun.errorLog",
             "status": {
               "type": "active"
             },
@@ -1642,12 +2008,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "peersProcessed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PeersProcessed",
-            "rid": "ri.ProvisioningRun.peersProcessed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProvisioningRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operatorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperatorId",
+            "rid": "ri.ProvisioningRun.operatorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProvisioningRun.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1690,6 +2080,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "targetDeviceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetDeviceId",
+            "rid": "ri.ProvisioningRun.targetDeviceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1724,7 +2126,7 @@
     "RegulatoryRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1733,12 +2135,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "peer",
+          "apiName": "device",
           "cardinality": "ONE",
-          "displayName": "peer",
-          "foreignKeyPropertyApiName": "peerId",
-          "linkTypeRid": "ri.VpnPeer.peer-covered-by-regulation.RegulatoryRecord",
-          "objectTypeApiName": "VpnPeer",
+          "displayName": "device",
+          "foreignKeyPropertyApiName": "deviceId",
+          "linkTypeRid": "ri.ProvisionedDevice.device-under-regulatory-review.RegulatoryRecord",
+          "objectTypeApiName": "ProvisionedDevice",
           "status": "ACTIVE"
         }
       ],
@@ -1746,7 +2148,7 @@
         "aliases": [],
         "apiName": "RegulatoryRecord",
         "datasources": [],
-        "description": "A compliance record tracking telecom regulatory obligations such as law-enforcement interception and telecom business reporting.",
+        "description": "A compliance record tracking regulatory review, telecom reporting obligations, and law enforcement protocol adherence.",
         "displayName": "Regulatory Record",
         "icon": {
           "color": "#2D72D2",
@@ -1756,12 +2158,12 @@
         "pluralDisplayName": "",
         "primaryKey": "recordId",
         "properties": {
-          "complianceStatus": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComplianceStatus",
-            "rid": "ri.RegulatoryRecord.complianceStatus",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegulatoryRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1774,6 +2176,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.RegulatoryRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deviceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeviceId",
+            "rid": "ri.RegulatoryRecord.deviceId",
             "status": {
               "type": "active"
             },
@@ -1816,24 +2230,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFlagged": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsFlagged",
-            "rid": "ri.RegulatoryRecord.isFlagged",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "peerId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PeerId",
-            "rid": "ri.RegulatoryRecord.peerId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegulatoryRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1852,24 +2254,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regulationType": {
+          "relatedDeviceId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegulationType",
-            "rid": "ri.RegulatoryRecord.regulationType",
+            "displayName": "RelatedDeviceId",
+            "rid": "ri.RegulatoryRecord.relatedDeviceId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewedAt": {
+          "relatedPeerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelatedPeerId",
+            "rid": "ri.RegulatoryRecord.relatedPeerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegulatoryRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.RegulatoryRecord.reviewStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewType",
+            "rid": "ri.RegulatoryRecord.reviewType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerId",
+            "rid": "ri.RegulatoryRecord.reviewerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReviewedAt",
-            "rid": "ri.RegulatoryRecord.reviewedAt",
+            "displayName": "SubmittedAt",
+            "rid": "ri.RegulatoryRecord.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1910,7 +2372,7 @@
     "VpnPeer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1928,20 +2390,30 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "regulatoryRecords",
-          "cardinality": "MANY",
-          "displayName": "regulatoryRecords",
-          "linkTypeRid": "ri.VpnPeer.peer-covered-by-regulation.RegulatoryRecord",
-          "objectTypeApiName": "RegulatoryRecord",
+          "apiName": "provisioningRun",
+          "cardinality": "ONE",
+          "displayName": "provisioningRun",
+          "foreignKeyPropertyApiName": "runId",
+          "linkTypeRid": "ri.ProvisioningRun.provisioning-run-created-peer.VpnPeer",
+          "objectTypeApiName": "ProvisioningRun",
           "status": "ACTIVE"
         },
         {
-          "apiName": "run",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "run",
-          "foreignKeyPropertyApiName": "runId",
-          "linkTypeRid": "ri.ProvisioningRun.run-processed-peer.VpnPeer",
-          "objectTypeApiName": "ProvisioningRun",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-vpn-provisioning-to-repository-anchor.VpnPeer",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-vpn-provisioning-to-canonical-parent.VpnPeer",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1949,7 +2421,7 @@
         "aliases": [],
         "apiName": "VpnPeer",
         "datasources": [],
-        "description": "A WireGuard peer entry representing a provisioned VPN connection endpoint.",
+        "description": "A provisioned WireGuard peer endpoint representing a device or agent connected to the Itonami VPN mesh.",
         "displayName": "VPN Peer",
         "icon": {
           "color": "#2D72D2",
@@ -1965,6 +2437,18 @@
             },
             "displayName": "AllowedIpRange",
             "rid": "ri.VpnPeer.allowedIpRange",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VpnPeer.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2019,6 +2503,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "endpointPort": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EndpointPort",
+            "rid": "ri.VpnPeer.endpointPort",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2043,24 +2539,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.VpnPeer.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lastHandshake": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "LastHandshake",
             "rid": "ri.VpnPeer.lastHandshake",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VpnPeer.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2079,12 +2575,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicKey": {
+          "peerPrivateKeyHash": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicKey",
-            "rid": "ri.VpnPeer.publicKey",
+            "displayName": "PeerPrivateKeyHash",
+            "rid": "ri.VpnPeer.peerPrivateKeyHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "peerPublicKey": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PeerPublicKey",
+            "rid": "ri.VpnPeer.peerPublicKey",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VpnPeer.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2133,54 +2653,176 @@
         "titleProperty": "peerId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiVpnProvisioningGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiVpnProvisioningGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-vpn-provisioning-to-repository-anchor.VpnPeer",
+          "objectTypeApiName": "VpnPeer",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiVpnProvisioningDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiVpnProvisioningDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-vpn-provisioning-to-canonical-parent.VpnPeer",
+          "objectTypeApiName": "VpnPeer",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiVpn",
-    "description": "Ontology for managing WireGuard VPN peer provisioning, device lifecycle, and regulatory compliance across the Itonami VPN platform.",
+    "description": "Governed ontology for WireGuard VPN peer provisioning, device lifecycle management, regulatory compliance, and key rotation across the Itonami VPN platform.",
     "displayName": "Itonami VPN Provisioning Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-vpn-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

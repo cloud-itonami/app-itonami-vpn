@@ -17,16 +17,20 @@ import type {
 
 export namespace KeyRotationEvent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'deviceId'
     | 'egressPermitted'
-    | 'eventId'
     | 'executionMode'
     | 'governanceStatus'
     | 'initiatedBy'
     | 'newPublicKey'
-    | 'oldPublicKey'
+    | 'ontologyVerificationState'
+    | 'peerId'
+    | 'previousPublicKey'
+    | 'repositoryAnchorId'
     | 'rotatedAt'
+    | 'rotationEventId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +39,12 @@ export namespace KeyRotationEvent {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +63,6 @@ export namespace KeyRotationEvent {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EventId'
-     */
-    readonly eventId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,15 +90,39 @@ export namespace KeyRotationEvent {
     /**
      *   property status: active
      *
-     *   display name: 'OldPublicKey'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly oldPublicKey: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PeerId'
+     */
+    readonly peerId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PreviousPublicKey'
+     */
+    readonly previousPublicKey: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RotatedAt'
      */
     readonly rotatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RotationEventId'
+     */
+    readonly rotationEventId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -128,16 +156,16 @@ export interface KeyRotationEvent extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KeyRotationEvent';
-  primaryKeyApiName: 'eventId';
+  primaryKeyApiName: 'rotationEventId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KeyRotationEvent.ObjectSet;
     props: KeyRotationEvent.Props;
     linksType: KeyRotationEvent.Links;
     strictProps: KeyRotationEvent.StrictProps;
-    requiredProps: 'eventId';
+    requiredProps: 'rotationEventId';
     apiName: 'KeyRotationEvent';
-    description: 'An event recording a cryptographic key rotation for a device or peer.';
+    description: 'A record of a cryptographic key rotation event for a device or peer, ensuring forward secrecy.';
     displayName: 'Key Rotation Event';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface KeyRotationEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       device: $ObjectMetadata.Link<ProvisionedDevice, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'eventId';
+    primaryKeyApiName: 'rotationEventId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,12 +210,6 @@ export interface KeyRotationEvent extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EventId'
-       */
-      eventId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +237,39 @@ export interface KeyRotationEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OldPublicKey'
+       *   display name: 'OntologyVerificationState'
        */
-      oldPublicKey: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PeerId'
+       */
+      peerId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PreviousPublicKey'
+       */
+      previousPublicKey: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RotatedAt'
        */
       rotatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RotationEventId'
+       */
+      rotationEventId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +285,7 @@ export interface KeyRotationEvent extends $ObjectTypeDefinition {
     };
     rid: 'ri.KeyRotationEvent';
     status: 'ACTIVE';
-    titleProperty: 'eventId';
+    titleProperty: 'rotationEventId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +295,7 @@ export const KeyRotationEvent = {
   type: 'object',
   apiName: 'KeyRotationEvent',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'eventId',
+  primaryKeyApiName: 'rotationEventId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KeyRotationEvent',
