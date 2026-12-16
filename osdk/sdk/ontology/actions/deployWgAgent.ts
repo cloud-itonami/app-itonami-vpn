@@ -17,6 +17,12 @@ export namespace deployWgAgent {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,11 +59,35 @@ export namespace deployWgAgent {
       nullable: false;
       type: 'string';
     };
-    isHealthy: {
-      displayName: 'IsHealthy';
+    installScriptHash: {
+      displayName: 'InstallScriptHash';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    isOperational: {
+      displayName: 'IsOperational';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    lastHeartbeat: {
+      displayName: 'LastHeartbeat';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     targetHost: {
       displayName: 'TargetHost';
@@ -80,10 +110,12 @@ export namespace deployWgAgent {
   };
 
   /**
-   * Triggers deployment of the wg-agent to a target host and records the deployment.
+   * Deploys the wg-agent to a target host, configuring it to manage VPN peer connectivity for the associated device.
    */
   export interface Params {
     readonly agentVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,7 +129,15 @@ export namespace deployWgAgent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isHealthy?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly installScriptHash?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastHeartbeat?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly targetHost: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +149,7 @@ export namespace deployWgAgent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers deployment of the wg-agent to a target host and records the deployment.
+     * Deploys the wg-agent to a target host, configuring it to manage VPN peer connectivity for the associated device.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployWgAgent.Params,
@@ -124,20 +164,25 @@ export namespace deployWgAgent {
 }
 
 /**
- * Triggers deployment of the wg-agent to a target host and records the deployment.
+ * Deploys the wg-agent to a target host, configuring it to manage VPN peer connectivity for the associated device.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} agentVersion
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} deployedAt
  * @param {ActionParam.PrimitiveType<"string">} deploymentId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isHealthy]
+ * @param {ActionParam.PrimitiveType<"string">} [installScriptHash]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastHeartbeat]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} targetHost
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +190,7 @@ export namespace deployWgAgent {
 export interface deployWgAgent extends ActionDefinition<deployWgAgent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployWgAgent';
-    description: 'Triggers deployment of the wg-agent to a target host and records the deployment.';
+    description: 'Deploys the wg-agent to a target host, configuring it to manage VPN peer connectivity for the associated device.';
     displayName: 'Deploy WG Agent';
     modifiedEntities: {
       AgentDeployment: {

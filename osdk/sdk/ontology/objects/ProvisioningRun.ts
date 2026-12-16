@@ -17,24 +17,34 @@ import type {
 
 export namespace ProvisioningRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
-    | 'errorCount'
+    | 'errorLog'
     | 'executionMode'
     | 'governanceStatus'
-    | 'peersProcessed'
+    | 'ontologyVerificationState'
+    | 'operatorId'
+    | 'repositoryAnchorId'
     | 'runId'
     | 'startedAt'
     | 'status'
+    | 'targetDeviceId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processedPeers: VpnPeer.ObjectSet;
+    readonly createdPeers: VpnPeer.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +66,9 @@ export namespace ProvisioningRun {
     /**
      *   property status: active
      *
-     *   display name: 'ErrorCount'
+     *   display name: 'ErrorLog'
      */
-    readonly errorCount: $PropType['integer'] | undefined;
+    readonly errorLog: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +84,21 @@ export namespace ProvisioningRun {
     /**
      *   property status: active
      *
-     *   display name: 'PeersProcessed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly peersProcessed: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperatorId'
+     */
+    readonly operatorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +117,12 @@ export namespace ProvisioningRun {
      *   display name: 'Status'
      */
     readonly status: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetDeviceId'
+     */
+    readonly targetDeviceId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface ProvisioningRun extends $ObjectTypeDefinition {
     strictProps: ProvisioningRun.StrictProps;
     requiredProps: 'runId';
     apiName: 'ProvisioningRun';
-    description: 'A single execution of the provisioning pipeline that creates or updates VPN peer configurations.';
+    description: 'An orchestrated execution of the VPN peer provisioning pipeline, tracking lifecycle from initiation to completion.';
     displayName: 'Provisioning Run';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface ProvisioningRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processedPeers: $ObjectMetadata.Link<VpnPeer, true>;
+      createdPeers: $ObjectMetadata.Link<VpnPeer, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'runId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +213,9 @@ export interface ProvisioningRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ErrorCount'
+       *   display name: 'ErrorLog'
        */
-      errorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      errorLog: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +231,21 @@ export interface ProvisioningRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PeersProcessed'
+       *   display name: 'OntologyVerificationState'
        */
-      peersProcessed: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperatorId'
+       */
+      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +264,12 @@ export interface ProvisioningRun extends $ObjectTypeDefinition {
        *   display name: 'Status'
        */
       status: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetDeviceId'
+       */
+      targetDeviceId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

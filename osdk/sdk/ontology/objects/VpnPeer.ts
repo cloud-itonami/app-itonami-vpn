@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProvisionedDevice } from './ProvisionedDevice.js';
-import type { RegulatoryRecord } from './RegulatoryRecord.js';
 import type { ProvisioningRun } from './ProvisioningRun.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,24 +21,29 @@ import type {
 export namespace VpnPeer {
   export type PropertyKeys =
     | 'allowedIpRange'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'deviceId'
     | 'egressPermitted'
     | 'endpointAddress'
+    | 'endpointPort'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
     | 'lastHandshake'
+    | 'ontologyVerificationState'
     | 'peerId'
-    | 'publicKey'
+    | 'peerPrivateKeyHash'
+    | 'peerPublicKey'
+    | 'repositoryAnchorId'
     | 'runId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly device: $SingleLinkAccessor<ProvisionedDevice>;
-    readonly regulatoryRecords: RegulatoryRecord.ObjectSet;
-    readonly run: $SingleLinkAccessor<ProvisioningRun>;
+    readonly provisioningRun: $SingleLinkAccessor<ProvisioningRun>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -47,6 +53,12 @@ export namespace VpnPeer {
      *   display name: 'AllowedIpRange'
      */
     readonly allowedIpRange: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,6 +86,12 @@ export namespace VpnPeer {
     /**
      *   property status: active
      *
+     *   display name: 'EndpointPort'
+     */
+    readonly endpointPort: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -86,15 +104,15 @@ export namespace VpnPeer {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastHandshake'
      */
     readonly lastHandshake: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +122,21 @@ export namespace VpnPeer {
     /**
      *   property status: active
      *
-     *   display name: 'PublicKey'
+     *   display name: 'PeerPrivateKeyHash'
      */
-    readonly publicKey: $PropType['string'] | undefined;
+    readonly peerPrivateKeyHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PeerPublicKey'
+     */
+    readonly peerPublicKey: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -155,7 +185,7 @@ export interface VpnPeer extends $ObjectTypeDefinition {
     strictProps: VpnPeer.StrictProps;
     requiredProps: 'peerId';
     apiName: 'VpnPeer';
-    description: 'A WireGuard peer entry representing a provisioned VPN connection endpoint.';
+    description: 'A provisioned WireGuard peer endpoint representing a device or agent connected to the Itonami VPN mesh.';
     displayName: 'VPN Peer';
     icon: {
       type: 'blueprint';
@@ -164,15 +194,16 @@ export interface VpnPeer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       device: $ObjectMetadata.Link<ProvisionedDevice, false>;
-      regulatoryRecords: $ObjectMetadata.Link<RegulatoryRecord, true>;
-      run: $ObjectMetadata.Link<ProvisioningRun, false>;
+      provisioningRun: $ObjectMetadata.Link<ProvisioningRun, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'peerId';
@@ -184,6 +215,12 @@ export interface VpnPeer extends $ObjectTypeDefinition {
        *   display name: 'AllowedIpRange'
        */
       allowedIpRange: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,6 +248,12 @@ export interface VpnPeer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EndpointPort'
+       */
+      endpointPort: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -223,15 +266,15 @@ export interface VpnPeer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastHandshake'
        */
       lastHandshake: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -241,9 +284,21 @@ export interface VpnPeer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublicKey'
+       *   display name: 'PeerPrivateKeyHash'
        */
-      publicKey: $PropertyDef<'string', 'nullable', 'single'>;
+      peerPrivateKeyHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PeerPublicKey'
+       */
+      peerPublicKey: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

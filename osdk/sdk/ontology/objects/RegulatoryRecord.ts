@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VpnPeer } from './VpnPeer.js';
+import type { ProvisionedDevice } from './ProvisionedDevice.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,47 @@ import type {
 
 export namespace RegulatoryRecord {
   export type PropertyKeys =
-    | 'complianceStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deviceId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFlagged'
-    | 'peerId'
+    | 'ontologyVerificationState'
     | 'recordId'
-    | 'regulationType'
-    | 'reviewedAt'
+    | 'relatedDeviceId'
+    | 'relatedPeerId'
+    | 'repositoryAnchorId'
+    | 'reviewerId'
+    | 'reviewStatus'
+    | 'reviewType'
+    | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly peer: $SingleLinkAccessor<VpnPeer>;
+    readonly device: $SingleLinkAccessor<ProvisionedDevice>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeviceId'
+     */
+    readonly deviceId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +79,9 @@ export namespace RegulatoryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsFlagged'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFlagged: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PeerId'
-     */
-    readonly peerId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +91,45 @@ export namespace RegulatoryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RegulationType'
+     *   display name: 'RelatedDeviceId'
      */
-    readonly regulationType: $PropType['string'] | undefined;
+    readonly relatedDeviceId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewedAt'
+     *   display name: 'RelatedPeerId'
      */
-    readonly reviewedAt: $PropType['timestamp'] | undefined;
+    readonly relatedPeerId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewerId'
+     */
+    readonly reviewerId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewType'
+     */
+    readonly reviewType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedAt'
+     */
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +172,7 @@ export interface RegulatoryRecord extends $ObjectTypeDefinition {
     strictProps: RegulatoryRecord.StrictProps;
     requiredProps: 'recordId';
     apiName: 'RegulatoryRecord';
-    description: 'A compliance record tracking telecom regulatory obligations such as law-enforcement interception and telecom business reporting.';
+    description: 'A compliance record tracking regulatory review, telecom reporting obligations, and law enforcement protocol adherence.';
     displayName: 'Regulatory Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +181,13 @@ export interface RegulatoryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      peer: $ObjectMetadata.Link<VpnPeer, false>;
+      device: $ObjectMetadata.Link<ProvisionedDevice, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'recordId';
@@ -161,15 +196,21 @@ export interface RegulatoryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeviceId'
+       */
+      deviceId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +232,9 @@ export interface RegulatoryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFlagged'
+       *   display name: 'OntologyVerificationState'
        */
-      isFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PeerId'
-       */
-      peerId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +244,45 @@ export interface RegulatoryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegulationType'
+       *   display name: 'RelatedDeviceId'
        */
-      regulationType: $PropertyDef<'string', 'nullable', 'single'>;
+      relatedDeviceId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewedAt'
+       *   display name: 'RelatedPeerId'
        */
-      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      relatedPeerId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewerId'
+       */
+      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewType'
+       */
+      reviewType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedAt'
+       */
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

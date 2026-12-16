@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-vpn
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.itonamivpnprovisioning.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-vpn")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1143)
+    (:md/sha256 "f8a91b31a834977aafc4f9f9fe6168699cee9cc89cb9168e70df0d36125e5a56"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "legal/law-enforcement-protocol.md")
+    (:md/role :doc)
+    (:md/bytes 3200)
+    (:md/sha256 "d470db53d29608ff1668d13a6b6162212105f3db5fdccef71315b2a2e8d21b89"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "legal/telecom-jigyou-todokede-draft.md")
+    (:md/role :doc)
+    (:md/bytes 6946)
+    (:md/sha256 "1ea76c355a434ab6e95034f4e76da423b4c5036cfbf5d30953fdba96824f4bd5"))
+
+)

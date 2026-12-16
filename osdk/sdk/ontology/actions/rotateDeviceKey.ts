@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace rotateDeviceKey {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -28,12 +34,6 @@ export namespace rotateDeviceKey {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    eventId: {
-      displayName: 'EventId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,10 +59,28 @@ export namespace rotateDeviceKey {
       nullable: false;
       type: 'string';
     };
-    oldPublicKey: {
-      displayName: 'OldPublicKey';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    peerId: {
+      displayName: 'PeerId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    previousPublicKey: {
+      displayName: 'PreviousPublicKey';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     rotatedAt: {
@@ -70,6 +88,12 @@ export namespace rotateDeviceKey {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    rotationEventId: {
+      displayName: 'RotationEventId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +110,16 @@ export namespace rotateDeviceKey {
   };
 
   /**
-   * Initiates a cryptographic key rotation for a device and records the rotation event.
+   * Initiates a cryptographic key rotation for a device, generating a new keypair and recording the rotation event.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly deviceId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly eventId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -105,9 +129,17 @@ export namespace rotateDeviceKey {
 
     readonly newPublicKey: ActionParam.PrimitiveType<'string'>;
 
-    readonly oldPublicKey: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly peerId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly previousPublicKey: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly rotatedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly rotationEventId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace rotateDeviceKey {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a cryptographic key rotation for a device and records the rotation event.
+     * Initiates a cryptographic key rotation for a device, generating a new keypair and recording the rotation event.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rotateDeviceKey.Params,
@@ -132,29 +164,33 @@ export namespace rotateDeviceKey {
 }
 
 /**
- * Initiates a cryptographic key rotation for a device and records the rotation event.
+ * Initiates a cryptographic key rotation for a device, generating a new keypair and recording the rotation event.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} [deviceId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} eventId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} [initiatedBy]
  * @param {ActionParam.PrimitiveType<"string">} newPublicKey
- * @param {ActionParam.PrimitiveType<"string">} oldPublicKey
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [peerId]
+ * @param {ActionParam.PrimitiveType<"string">} previousPublicKey
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} rotatedAt
+ * @param {ActionParam.PrimitiveType<"string">} rotationEventId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface rotateDeviceKey extends ActionDefinition<rotateDeviceKey.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rotateDeviceKey';
-    description: 'Initiates a cryptographic key rotation for a device and records the rotation event.';
+    description: 'Initiates a cryptographic key rotation for a device, generating a new keypair and recording the rotation event.';
     displayName: 'Rotate Device Key';
     modifiedEntities: {
       KeyRotationEvent: {

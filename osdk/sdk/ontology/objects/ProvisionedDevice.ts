@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VpnPeer } from './VpnPeer.js';
 import type { KeyRotationEvent } from './KeyRotationEvent.js';
+import type { RegulatoryRecord } from './RegulatoryRecord.js';
 import type { AgentDeployment } from './AgentDeployment.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,27 +20,38 @@ import type {
 
 export namespace ProvisionedDevice {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'deploymentId'
+    | 'deviceHostname'
     | 'deviceId'
-    | 'deviceName'
     | 'deviceType'
     | 'egressPermitted'
+    | 'enrollmentTimestamp'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isRevoked'
     | 'keyRotationCount'
-    | 'provisionedAt'
-    | 'revokedAt'
+    | 'lastKeyRotation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly deployment: $SingleLinkAccessor<AgentDeployment>;
+    readonly device: $SingleLinkAccessor<AgentDeployment>;
     readonly peers: VpnPeer.ObjectSet;
+    readonly regulatoryRecords: RegulatoryRecord.ObjectSet;
     readonly rotationEvents: KeyRotationEvent.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,15 +67,15 @@ export namespace ProvisionedDevice {
     /**
      *   property status: active
      *
-     *   display name: 'DeviceId'
+     *   display name: 'DeviceHostname'
      */
-    readonly deviceId: $PropType['string'];
+    readonly deviceHostname: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeviceName'
+     *   display name: 'DeviceId'
      */
-    readonly deviceName: $PropType['string'] | undefined;
+    readonly deviceId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,6 +91,12 @@ export namespace ProvisionedDevice {
     /**
      *   property status: active
      *
+     *   display name: 'EnrollmentTimestamp'
+     */
+    readonly enrollmentTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -91,21 +109,33 @@ export namespace ProvisionedDevice {
     /**
      *   property status: active
      *
+     *   display name: 'IsRevoked'
+     */
+    readonly isRevoked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'KeyRotationCount'
      */
     readonly keyRotationCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionedAt'
+     *   display name: 'LastKeyRotation'
      */
-    readonly provisionedAt: $PropType['timestamp'] | undefined;
+    readonly lastKeyRotation: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevokedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly revokedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +178,7 @@ export interface ProvisionedDevice extends $ObjectTypeDefinition {
     strictProps: ProvisionedDevice.StrictProps;
     requiredProps: 'deviceId';
     apiName: 'ProvisionedDevice';
-    description: 'A physical or virtual device that has been onboarded onto the Itonami VPN network.';
+    description: 'A physical or virtual device enrolled in the Itonami VPN platform with managed cryptographic identity.';
     displayName: 'Provisioned Device';
     icon: {
       type: 'blueprint';
@@ -157,20 +187,27 @@ export interface ProvisionedDevice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deployment: $ObjectMetadata.Link<AgentDeployment, false>;
+      device: $ObjectMetadata.Link<AgentDeployment, false>;
       peers: $ObjectMetadata.Link<VpnPeer, true>;
+      regulatoryRecords: $ObjectMetadata.Link<RegulatoryRecord, true>;
       rotationEvents: $ObjectMetadata.Link<KeyRotationEvent, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'deviceId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +223,15 @@ export interface ProvisionedDevice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeviceId'
+       *   display name: 'DeviceHostname'
        */
-      deviceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      deviceHostname: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeviceName'
+       *   display name: 'DeviceId'
        */
-      deviceName: $PropertyDef<'string', 'nullable', 'single'>;
+      deviceId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,6 +247,12 @@ export interface ProvisionedDevice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EnrollmentTimestamp'
+       */
+      enrollmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -222,21 +265,33 @@ export interface ProvisionedDevice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsRevoked'
+       */
+      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'KeyRotationCount'
        */
       keyRotationCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionedAt'
+       *   display name: 'LastKeyRotation'
        */
-      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastKeyRotation: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevokedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
